@@ -3,6 +3,14 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Android 11+ package visibility: required so CustomTabsClient.getPackageName()
+         can discover a Custom Tabs / TWA provider (Chrome). Without this it returns null. -->
+    <queries>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:label="CCB PostMessage Repro"
@@ -24,9 +32,9 @@
             android:exported="true" />
 
         <!-- Digital Asset Links statement for the verified origin (common.use_as_origin).
-             Either host /.well-known/assetlinks.json on the origin with this app's signing
-             SHA-256, OR launch Chrome with
-             --disable-digital-asset-link-verification-for-url=https://venkata-twa-ccb.onrender.com -->
+             Host /.well-known/assetlinks.json on the origin with this app's signing SHA-256.
+             (For local testing you can instead disable DAL verification via a Chrome launch flag;
+             see README.) -->
         <meta-data
             android:name="asset_statements"
             android:resource="@string/asset_statements" />
