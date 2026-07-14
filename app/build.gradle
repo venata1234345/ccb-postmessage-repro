@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.example.ccbrepro'
+    compileSdk 34
+
+    defaultConfig {
+        // DAL package_name — must match the package in the hosted assetlinks.json.
+        applicationId "com.venkata.twa.poc"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        // Fixed shared debug keystore so the app's SHA-256 is stable and matches
+        // the assetlinks.json used for Digital Asset Links verification.
+        // Standard Android debug credentials.
+        debug {
+            storeFile rootProject.file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            // Sign release with the same fixed keystore so both variants share one SHA-256.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    // The version under test. Bump/lower to compare behavior if needed.
+    implementation 'androidx.browser:browser:1.8.0'
+}

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">CCB PostMessage Repro</string>
+
+    <!-- Digital Asset Links: declares the web origin that delegates to this app.
+         Update the "site" if you test against a different verified origin. -->
+    <string name="asset_statements">
+        [{
+          \"relation\": [\"delegate_permission/common.use_as_origin\"],
+          \"target\": { \"namespace\": \"web\", \"site\": \"https://venkata-twa-ccb.onrender.com\" }
+        }]
+    </string>
+</resources>
